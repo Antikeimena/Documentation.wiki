@@ -18,3 +18,6 @@ Arduino GPIO4
 
 ## Motor
 | Arduino | Motor |
+|---------|-------|
+| GPIO05  | Right |
+| GPIO06  | Left  |
