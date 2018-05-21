@@ -7,8 +7,8 @@
 |  3v3  |  3v3 OUT |  01 |  02 |  5V IN   |  5V    |
 |  I2C  |  SDA1    |  03 |  04 |  5V IN   |  5V    |
 |  I2C  |  SCL1    |  05 |  06 |  GND     |  GND   |
-|       |  GPIO4   |  07 |  08 |  TX      | Serial |
-|  GND  |  GND     |  09 |  10 |  RX      | Serial |
+|       |  GPIO4   |  07 |  08 |  TX      | Arduino - Serial |
+|  GND  |  GND     |  09 |  10 |  RX      | Arduino - Serial |
 |       |  GPIO17  |  11 |  12 |  GPIO18  | ICSP - MISO       |
 |       |  GPIO27  |  13 |  14 |  GND     | GND    |
 |       |  GPIO22  |  15 |  16 |  GPIO23  | ICSP - MOSI       |
