@@ -4,8 +4,4 @@
 5V via 5V Output connector to avoid Dropout regulator
 
 ## ICSP
-`
-1 2
-3 4
-5 6
-`
+![ICSP](https://sysexit.files.wordpress.com/2013/02/icsp_pinout1.png)
