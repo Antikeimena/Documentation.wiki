@@ -22,8 +22,21 @@ Arduino GPIO4
 | GPIO05  | Right |
 | GPIO06  | Left  |
 
+## GPS
+Hardware Serial 3
+https://github.com/SlashDevin/NeoGPS/blob/master/extras/doc/Data%20Model.md#usage
+
 ## Battery
 A0 via Voltage devider
+
+| Real    | Devider    | ADC  | 
+|---------|------------|------|
+| 17.54   | 5.00       | 4095 |
+|  15     | 4.28       | 3484 |
+|  12     | 3.43       | 2792 |
+|  10     | 2.85       | 2334 |
+|   1     | 0.285      |  232 |
+| 0.00431 | 0.00122844 |    1 | 
 
 ## Ultrasonic
 | Arduino | Sensorpositon       |
@@ -46,3 +59,34 @@ A0 via Voltage devider
 |---------|--------|
 | GPIO20  | Left   |
 | GPIO21  | Right  |
+
+## Compile new firmware
+Build docker container for compilation
+``` bash
+docker build -t ansi/antikeimena-firmwarebuilder .
+docker push ansi/antikeimena-firmwarebuilder
+```
+
+Use the docker image
+```bash
+docker run -it --rm -v ${PWD}:/host ansi/antikeimena-firmwarebuilder
+```
+
+## Upload hex file to arduino from desktop
+```bash
+platformio run --target upload
+```
+or
+```bash
+/Applications/Arduino.app/Contents/Java/hardware/tools/avr/bin/avrdude -C/Applications/Arduino.app/Contents/Java/hardware/tools/avr/etc/avrdude.conf -v -patmega2560 -cwiring -P/dev/cu.wchusbserial1410 -b115200 -D -Uflash:w:/Users/ansi/development/antikeimena/arduino/firmware/sisyphus.hex:i
+```
+
+## Upload hex file to arduino from raspi
+```bash
+cd /host/sisyphus/scripts
+check_and_update_arduino.sh
+```
+
+## Hardware
+http://www.virten.net/2017/03/vmware-homeserver-esxi-on-7th-gen-intel-nuc-kaby-lake/
+
