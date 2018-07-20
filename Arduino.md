@@ -55,24 +55,33 @@ A0 via Voltage devider
 | GPIO31  | Back  Right  Down   |
 
 ## Odometie
-| Arduino | Wheel  |
-|---------|--------|
-| GPIO20  | Left   |
-| GPIO21  | Right  |
+| Arduino | Wheel     |
+|---------|-----------|
+| GPIO18  | Left_A    |
+| GPIO19  | Left_B    |
+| GPIO20  | Right_A   |
+| GPIO21  | Right_B   |
 
 ## Compile new firmware
 Build docker container for compilation
 ``` bash
-docker build -t ansi/antikeimena-firmwarebuilder .
-docker push ansi/antikeimena-firmwarebuilder
+docker build -t ansi/antikeimenabuildenv .
+#or because of autobuild
+docker pull ansi/antikeimenabuildenv 
 ```
 
 Use the docker image
 ```bash
-docker run -it --rm -v ${PWD}:/host ansi/antikeimena-firmwarebuilder
+#compile locale code (Glaucus & Sisyphus checked out in local folder)
+docker run -it --rm -v ${PWD}:/host ansi/antikeimenabuildenv /build.sh
+
+#compile firmware with latest data from github
+docker run -it --rm -v ${PWD}:/host ansi/antikeimenabuildenv 
 ```
 
 ## Upload hex file to arduino from desktop
+Latest version is here: 
+
 ```bash
 platformio run --target upload
 ```
