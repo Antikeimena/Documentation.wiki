@@ -80,7 +80,7 @@ docker run -it --rm -v ${PWD}:/host ansi/antikeimenabuildenv
 ```
 
 ## Upload hex file to arduino from desktop
-Latest version is here: 
+Latest version is [Here](https://s3.amazonaws.com/ansi-antikeimena/firmware.hex)
 
 ```bash
 platformio run --target upload
